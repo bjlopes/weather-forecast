@@ -66,7 +66,7 @@ async function curlAlertaHtml(url: string): Promise<string | null> {
         "-sS",
         "-L",
         "--max-time",
-        "8",
+        "6",
         "-A",
         USER_AGENT,
         "-H",
@@ -81,7 +81,7 @@ async function curlAlertaHtml(url: string): Promise<string | null> {
         "%{http_code}",
         url,
       ],
-      { timeout: 10_000, encoding: "utf8" },
+      { timeout: 8_000, encoding: "utf8" },
     );
     if (String(code).trim() !== "200") return null;
     const html = await readFile(bodyPath, "utf8");
@@ -95,7 +95,7 @@ async function curlAlertaHtml(url: string): Promise<string | null> {
 
 async function nodeFetchAlertaHtml(url: string): Promise<string | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12_000);
+  const timer = setTimeout(() => controller.abort(), 7_000);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
@@ -127,7 +127,7 @@ async function jinaFetchAlertaHtml(
   format: "html" | "markdown",
 ): Promise<string | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20_000);
+  const timer = setTimeout(() => controller.abort(), 12_000);
   try {
     const bust = `${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`;
     const res = await fetch(`https://r.jina.ai/${bust}`, {
@@ -138,7 +138,7 @@ async function jinaFetchAlertaHtml(
         Accept: format === "markdown" ? "text/markdown,text/plain" : "text/html,application/xhtml+xml",
         "User-Agent": USER_AGENT,
         "X-Return-Format": format,
-        "X-Timeout": "15",
+        "X-Timeout": "10",
         Referer: DEFAULT_REFERER,
       },
     });
@@ -153,26 +153,18 @@ async function jinaFetchAlertaHtml(
   }
 }
 
-async function sleep(ms: number): Promise<void> {
-  await new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 /**
- * Node direto → curl → proxy Jina (HTML, depois markdown).
- * Repete 1–2 vezes: o WAF municipal oscila e às vezes libera na 2ª tentativa.
+ * Node → curl → Jina (uma passagem só).
+ * Evita estourar o timeout da Vercel: o cache commitado cobre quando o WAF trava.
  */
 export async function fetchAlertaHtml(url: string): Promise<string | null> {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    if (attempt > 0) await sleep(400 * attempt);
-
-    const viaNode = await nodeFetchAlertaHtml(url);
-    if (viaNode) return viaNode;
-    const viaCurl = await curlAlertaHtml(url);
-    if (viaCurl) return viaCurl;
-    const viaJinaHtml = await jinaFetchAlertaHtml(url, "html");
-    if (viaJinaHtml) return viaJinaHtml;
-    const viaJinaMd = await jinaFetchAlertaHtml(url, "markdown");
-    if (viaJinaMd) return viaJinaMd;
-  }
+  const viaNode = await nodeFetchAlertaHtml(url);
+  if (viaNode) return viaNode;
+  const viaCurl = await curlAlertaHtml(url);
+  if (viaCurl) return viaCurl;
+  const viaJinaHtml = await jinaFetchAlertaHtml(url, "html");
+  if (viaJinaHtml) return viaJinaHtml;
+  const viaJinaMd = await jinaFetchAlertaHtml(url, "markdown");
+  if (viaJinaMd) return viaJinaMd;
   return null;
 }

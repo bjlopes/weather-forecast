@@ -68,11 +68,19 @@ export function AlertaRioDashboard() {
   const load = useCallback(async () => {
     setPending(true);
     setError(null);
+
+    // Previsão é lenta (WAF do Alerta Rio) — não bloqueia estações / TempoReal.
+    const forecastReq = fetch("/api/previsao", { cache: "no-store" })
+      .then(async (res) => {
+        if (!res.ok) return;
+        setForecast((await res.json()) as ForecastBulletin);
+      })
+      .catch(() => undefined);
+
     try {
-      const [alertaRes, stationsRes, forecastRes] = await Promise.all([
+      const [alertaRes, stationsRes] = await Promise.all([
         fetch("/api/alerta-rio", { cache: "no-store" }),
         fetch("/api/stations", { cache: "no-store" }),
-        fetch("/api/previsao", { cache: "no-store" }),
       ]);
       if (!alertaRes.ok) throw new Error("Não foi possível carregar os dados do Alerta Rio.");
       const json = (await alertaRes.json()) as AlertaRioSnapshot;
@@ -86,15 +94,13 @@ export function AlertaRioDashboard() {
           return snap.stations.find((s) => s.id === "alerta:16")?.id ?? snap.stations[0]?.id ?? null;
         });
       }
-
-      if (forecastRes.ok) {
-        setForecast((await forecastRes.json()) as ForecastBulletin);
-      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro inesperado");
     } finally {
       setPending(false);
     }
+
+    await forecastReq;
   }, []);
 
   const refreshAll = useCallback(async () => {

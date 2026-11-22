@@ -33,8 +33,9 @@ function hasFutureDays(days: AlertaRioDayForecast[]): boolean {
   return days.some((d) => d.date > today);
 }
 
-/** Fetch + parse da Estendida (Node-first; cache commitado se o WAF bloquear). */
-export async function fetchPrevisaoEstendida(): Promise<AlertaRioDayForecast[]> {
+let inflight: Promise<AlertaRioDayForecast[]> | null = null;
+
+async function fetchPrevisaoEstendidaOnce(): Promise<AlertaRioDayForecast[]> {
   for (const url of [
     PREVISAO_ESTENDIDA_URL,
     "https://www.sistema-alerta-rio.com.br/upload/PrevisaoEstendida.html",
@@ -49,4 +50,15 @@ export async function fetchPrevisaoEstendida(): Promise<AlertaRioDayForecast[]> 
   if (!cached) return [];
   const days = parsePrevisaoEstendidaHtml(cached);
   return hasFutureDays(days) ? days : [];
+}
+
+/** Fetch + parse da Estendida (Node-first; cache commitado se o WAF bloquear). */
+export async function fetchPrevisaoEstendida(): Promise<AlertaRioDayForecast[]> {
+  // Dedupa chamadas no mesmo isolate (Hoje + próximos dias).
+  if (!inflight) {
+    inflight = fetchPrevisaoEstendidaOnce().finally(() => {
+      inflight = null;
+    });
+  }
+  return inflight;
 }

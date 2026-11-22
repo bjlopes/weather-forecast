@@ -103,11 +103,13 @@ async function fetchCorBulletin(): Promise<ForecastBulletin | null> {
 
 async function fetchAlertaTodayBulletin(): Promise<ForecastBulletin | null> {
   try {
-    // Fonte canônica do "Hoje": Previsao.html (24-horas) com períodos + zonas.
-    const day24 = await fetchPrevisao24h();
+    // 24h e Estendida em paralelo — se o WAF travar um, o outro ainda responde.
+    const [day24, extended] = await Promise.all([
+      fetchPrevisao24h(),
+      fetchPrevisaoEstendida(),
+    ]);
     if (day24) return bulletinFromPrevisao24h(day24);
 
-    const extended = await fetchPrevisaoEstendida();
     if (!extended.length) return null;
     const today = rioDayKey(new Date().toISOString());
     const todayHit = extended.find((d) => d.date === today);
@@ -119,13 +121,15 @@ async function fetchAlertaTodayBulletin(): Promise<ForecastBulletin | null> {
 }
 
 export async function getForecastBulletin(): Promise<ForecastBulletin> {
-  // Prioriza o boletim 24h do Alerta Rio (períodos + sinótica + temps por zona).
-  const fromAlerta = await fetchAlertaTodayBulletin();
+  // Alerta Rio + COR em paralelo; prioriza 24h/Estendida quando disponíveis.
+  const [fromAlerta, fromCor] = await Promise.all([
+    fetchAlertaTodayBulletin(),
+    fetchCorBulletin(),
+  ]);
   if (fromAlerta) {
     return enrichDaysFromAlertaRio(fromAlerta);
   }
 
-  const fromCor = await fetchCorBulletin();
   // Só usa o COR se for o boletim de hoje — senão "Hoje" fica preso em dia antigo.
   if (fromCor && rioDayKey(fromCor.publishedAt) === rioDayKey(new Date().toISOString())) {
     return enrichDaysFromAlertaRio(fromCor);

@@ -1,59 +1,262 @@
-<html><head><meta charset="utf-8"><title>Boletim Meteorológico Detalhado</title></head><body>
-<p>Última Atualização: 10:27 - 14/11/2026</p>
-<table border="1">
-<tr><td colspan="5">Previsão para o Município do Rio de Janeiro</td></tr>
-<tr>
-  <td></td>
-  <td>Tarde<br>14/11/2026<br>Sab</td>
-  <td>Noite<br>14/11/2026<br>Sab</td>
-  <td>Madrugada<br>15/11/2026<br>Dom</td>
-  <td>Manhã<br>15/11/2026<br>Dom</td>
-</tr>
-<tr><td>Condição do tempo</td><td></td><td></td><td></td><td></td></tr>
-<tr>
-  <td>Céu</td>
-  <td>Nublado a Parcialmente Nublado</td>
-  <td>Nublado a Parcialmente Nublado</td>
-  <td>Parcialmente Nublado a Nublado</td>
-  <td>Parcialmente Nublado a Nublado</td>
-</tr>
-<tr>
-  <td>Precipitação</td>
-  <td>Chuva fraca isolada</td>
-  <td>Sem chuva</td>
-  <td>Sem chuva</td>
-  <td>Sem chuva</td>
-</tr>
-<tr>
-  <td>Vento</td>
-  <td>Moderado de S/SW</td>
-  <td>Fraco a Moderado de SW/W</td>
-  <td>Fraco a Moderado de W/NW</td>
-  <td>Fraco a Moderado de NE/E</td>
-</tr>
-<tr>
-  <td>Tendência da Temperatura</td>
-  <td>Declínio</td>
-  <td>Estável</td>
-  <td>Estável</td>
-  <td>Estável</td>
-</tr>
-<tr><td colspan="5">Previsão das temperaturas máximas e mínimas para o dia 14/11/2026</td></tr>
-<tr>
-  <td>Barra/Jacarepaguá</td>
-  <td>Centro/Grande Tijuca</td>
-  <td>Zona Norte</td>
-  <td>Zona Oeste</td>
-  <td>Zona Sul</td>
-</tr>
-<tr>
-  <td>Máx.: 29 °C Mín.: 20 °C</td>
-  <td>Máx.: 28 °C Mín.: 20 °C</td>
-  <td>Máx.: 28 °C Mín.: 23 °C</td>
-  <td>Máx.: 29 °C Mín.: 21 °C</td>
-  <td>Máx.: 27 °C Mín.: 23 °C</td>
-</tr>
-<tr><td colspan="5">Descrição sinótica do dia 14/11/2026</td></tr>
-<tr><td colspan="5">Neste sábado, o tempo na cidade do Rio de Janeiro será influenciado pela entrada de ventos úmidos do oceano. Assim, a previsão é de céu nublado a parcialmente nublado e chuva fraca isolada até o período da tarde. Os ventos estarão moderados e as temperaturas apresentarão declínio, com máxima de 29°C.</td></tr>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang="pt-br">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="Author" content="Squitter">
+
+    <title>Boletim Meteorológico Detalhado</title>
+    <style type="text/css">
+    </style>
+    <style>
+    	p { font-family: Arial, sans-serif;}
+    	
+    	p.horario { width:100%;
+    				text-align:center;
+    				}
+    	
+    	table {text-align:center;
+    		}
+    	
+        table, th, td, tr {
+                border: 1px solid #D4E0EE;
+                border-collapse: collapse;
+                font-family: Arial, sans-serif;
+                padding: 4px;
+                color: #555;       
+        }
+
+        #exportar td, .head {
+            color: black;
+        }
+        
+        tr {
+        	border: 2px solid #D4E0EE;
+        	}
+        
+        td.head {
+        		background: #E6EDF5;
+		}
+
+        caption {
+                font-size: 130%;
+                font-weight: bold;
+                margin: 5px;
+        }
+
+        thead th {
+                background: #E6EDF5;
+                color: #4F76A3;
+                font-size:  80% !important;
+        }
+
+        tbody th {
+				font-size: 70%;
+				
+        }
+		tbody td {
+				font-size: 75%;
+				
+        }
+
+        tbody tr { background: #FCFDFE;
+        		}
+
+        tbody tr.odd { background: #F7F9FC; }
+
+        table a:link {
+                color: #718ABE;
+                text-decoration: none;
+        }
+
+        table a:visited {
+                color: #718ABE;
+                text-decoration: none;
+        }
+
+        table a:hover {
+                color: #718ABE;
+                text-decoration: underline !important;
+        }
+
+        tfoot th, tfoot td {
+                font-size: 85%;
+        }
+    </style>
+</head>
+<body>
+    
+<p class="horario">Última Atualização: 16:01 - 22/11/2026</p>
+<table width="100%" height="100%" id="exportar">
+    <thead>
+        <tr>
+            <th colspan="5">
+                <b>Previsão para o Município do Rio de Janeiro</b>
+            </th>
+        </tr>
+        <tr>
+            <th></th>
+            
+                    <th>
+                        Noite
+                        <br>22/11/2026
+                    </th>
+            
+                    <th>
+                        Madrugada
+                        <br>23/11/2026
+                    </th>
+            
+                    <th>
+                        Manhã
+                        <br>23/11/2026
+                    </th>
+            
+                    <th>
+                        Tarde
+                        <br>23/11/2026
+                    </th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="head">Condição do tempo</td>
+            
+                 <td><img src="/upload/icones/Npancadas.gif" alt="condição" width="60" height="60"></td>
+            
+                 <td><img src="/upload/icones/Nnub_chuva.gif" alt="condição" width="60" height="60"></td>
+            
+                 <td><img src="/upload/icones/Dnublado.gif" alt="condição" width="60" height="60"></td>
+            
+                 <td><img src="/upload/icones/Dpancadas.gif" alt="condição" width="60" height="60"></td>
+            
+        </tr>
+        <tr>
+            <td class="head">Céu</td>
+            
+                <td>Nublado</td>
+            
+                <td>Nublado a Parcialmente Nublado</td>
+            
+                <td>Nublado a Parcialmente Nublado</td>
+            
+                <td>Nublado a Parcialmente Nublado</td>
+            
+        </tr>
+        <tr>
+            <td class="head">Precipitação</td>
+            
+                <td >Pancadas de chuva isoladas</td>
+            
+                <td >Chuva fraca a moderada isolada</td>
+            
+                <td >Sem chuva</td>
+            
+                <td >Pancadas de chuva</td>
+            
+        </tr>
+        <tr>
+            <td class="head">Vento</td>
+            
+               <td>Moderado de NE/E</td>
+            
+               <td>Fraco a Moderado de N/NE</td>
+            
+               <td>Fraco a Moderado de NE/E</td>
+            
+               <td>Moderado de E/SE</td>
+            
+        </tr>
+        <tr>
+            <td class="head">Tendência da Temperatura</td>
+            
+                    <td>Estável</td>
+            
+                    <td>Estável</td>
+            
+                    <td>Estável</td>
+            
+                    <td>Estável</td>
+            
+        </tr>
+        
+        <thead>
+        <tr>
+            <th colspan="5">
+                Previsão das temperaturas máximas e mínimas para o dia 23/11/2026
+            </th>
+        </tr>
+        <tr>
+        
+        	<th>Barra/Jacarepaguá</th>
+        
+        	<th>Centro/Grande Tijuca</th>
+        
+        	<th>Zona Norte</th>
+        
+        	<th>Zona Oeste</th>
+        
+        	<th>Zona Sul</th>
+        
+        </tr>
+        </thead>
+        <tr>
+        	
+        	<td>Máx.: 35 °C<br>Mín.: 23 °C</td>
+        	
+        	<td>Máx.: 34 °C<br>Mín.: 22 °C</td>
+        	
+        	<td>Máx.: 34 °C<br>Mín.: 25 °C</td>
+        	
+        	<td>Máx.: 36 °C<br>Mín.: 24 °C</td>
+        	
+        	<td>Máx.: 35 °C<br>Mín.: 25 °C</td>
+        	
+        </tr>
+        
+	</tbody>
+	
+	<thead>
+		<tr>
+			<th colspan="5">Tábua de Marés (Fonte: DHN)</th>
+        </tr>
+    </thead>
+    <tbody>
+	
+		<tr>
+			<td colspan="5" class="zona">Baixa: 0,15m às 19h46min do dia 22/11/2026 </td>
+       	</tr>
+	
+		<tr>
+			<td colspan="5" class="zona">Alta: 1,3m às 01h42min do dia 23/11/2026 </td>
+       	</tr>
+	
+		<tr>
+			<td colspan="5" class="zona">Baixa: 0,17m às 08h19min do dia 23/11/2026 </td>
+       	</tr>
+	
+		<tr>
+			<td colspan="5" class="zona">Alta: 1,14m às 13h44min do dia 23/11/2026 </td>
+       	</tr>
+	
+    </tbody>
+	
+	
+	<thead>
+		<tr>
+			<th colspan="5">Descrição sinótica do dia 22/11/2026</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td colspan="5">O tempo no Rio neste domingo foi influenciado por áreas de instabilidade e pelo calor e umidade. Assim, ao longo do dia a nebulosidade esteve variada, com predomínio de céu parcialemente nublado e sem registro de chuva até o momento (16h00min). Os ventos estiveram fracos a moderados e as temperaturas estáveis em relação ao dia anterior, com mínima registrada de 21,5°C às 04h35min na estação Alto da Boa Vista (Alerta Rio) e máxima registrada de 36,7°C às 11h55min na estação Santa Cruz (Alerta Rio). Para este final de tarde e noite, há previsão de pancadas de chuva isoladas podendo vir acompanhadas de raios.
+</td>
+		</tr>
+	</tbody>
+	
+
+	
 </table>
-</body></html>
+
+</body>
+</html>

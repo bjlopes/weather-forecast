@@ -479,19 +479,18 @@ async function loadCachedPrevisao24hHtml(): Promise<string | null> {
 }
 
 export async function fetchPrevisao24h(): Promise<Previsao24hParsed | null> {
-  for (const url of [
+  const urls = [
     PREVISAO_24H_URL,
-    "https://alertario.rio.rj.gov.br/upload/Previsao.htm",
     PREVISAO_24H_MIRROR_URL,
-    "https://sistema-alerta-rio.com.br/upload/Previsao.html",
-  ]) {
+  ];
+  for (const url of urls) {
     const html = await fetchAlertaHtml(url);
     if (!html) continue;
     const parsed = parsePrevisao24hHtml(html);
     if (parsed) return parsed;
   }
 
-  // Fallback: último boletim espelhado no repositório (GitHub Action).
+  // Fallback rápido: boletim espelhado no repo (GitHub Action / commit).
   const cached = await loadCachedPrevisao24hHtml();
   if (cached) {
     const parsed = parsePrevisao24hHtml(cached);
